@@ -2,6 +2,7 @@ import { Dropdown } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { getInitials, ROLE_LABELS } from '../utils/format.js';
+import RateChip from './RateChip.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 export default function Topbar({ collapsed, onOpenMenu, onToggleCollapse }) {
@@ -28,10 +29,7 @@ export default function Topbar({ collapsed, onOpenMenu, onToggleCollapse }) {
       </button>
 
       <div className="ms-auto d-flex align-items-center gap-2">
-        {/* Se conectará a la tasa real en la fase 3 */}
-        <span className="st-rate-chip d-none d-sm-inline-flex" title="Se conectará a la tasa del día en la fase 3">
-          <i className="bi bi-currency-exchange" /> Tasa: —
-        </span>
+        <RateChip />
         <ThemeToggle />
         <Dropdown align="end">
           <Dropdown.Toggle as="button" type="button" className="st-user-toggle" id="user-menu">

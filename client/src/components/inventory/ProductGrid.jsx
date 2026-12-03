@@ -2,6 +2,7 @@ import { Row, Col, Card } from 'react-bootstrap';
 import StockBadge from './StockBadge.jsx';
 import ProductActions from './ProductActions.jsx';
 import { formatUSD } from '../../utils/format.js';
+import BsAmount from '../BsAmount.jsx';
 import { thumbUrl } from '../../utils/images.js';
 
 export default function ProductGrid({ products, isAdmin, ...actions }) {
@@ -31,6 +32,7 @@ export default function ProductGrid({ products, isAdmin, ...actions }) {
               <div className="mt-auto d-flex justify-content-between align-items-end pt-2">
                 <div>
                   <div className="fs-5 fw-semibold">{formatUSD(p.priceUsd)}</div>
+                  <BsAmount usd={p.priceUsd} />
                   {isAdmin && <div className="small text-body-secondary">Costo {formatUSD(p.costUsd)}</div>}
                 </div>
                 <StockBadge stock={p.stock} minStock={p.minStock} />

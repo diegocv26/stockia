@@ -27,7 +27,7 @@ export const NAV_GROUPS = [
       { to: '/app/caja', label: 'Cierre de caja', icon: 'bi-cash-stack', phase: 6, roles: ['admin'] },
       { to: '/app/reportes', label: 'Reportes', icon: 'bi-graph-up-arrow', phase: 7, roles: ['admin'] },
       { to: '/app/usuarios', label: 'Usuarios', icon: 'bi-person-gear', roles: ['admin'], implemented: true },
-      { to: '/app/configuracion', label: 'Configuración', icon: 'bi-gear', phase: 3, roles: ['admin'] },
+      { to: '/app/configuracion', implemented: true, label: 'Configuración', icon: 'bi-gear', phase: 3, roles: ['admin'] },
     ],
   },
 ];

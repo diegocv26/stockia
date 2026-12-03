@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Modal, Button, Row, Col, Spinner } from 'react-bootstrap';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -9,6 +9,8 @@ import FormField from '../FormField.jsx';
 import { productsApi } from '../../api/products.js';
 import { getErrorMessage } from '../../utils/errors.js';
 import { thumbUrl } from '../../utils/images.js';
+import { useRate } from '../../hooks/useRate.js';
+import { formatBs } from '../../utils/format.js';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -68,6 +70,7 @@ export default function ProductFormModal({ show, product, categories, onHide }) 
     register,
     handleSubmit,
     setError,
+    control,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema),
@@ -84,6 +87,12 @@ export default function ProductFormModal({ show, product, categories, onHide }) 
         }
       : { name: '', sku: '', categoryId: '', description: '', priceUsd: '', costUsd: '0', stock: '0', minStock: '5' },
   });
+
+  // Vista previa en Bs mientras se escribe el precio
+  const { rate, toBs } = useRate();
+  const priceInput = useWatch({ control, name: 'priceUsd' }) ?? '';
+  const priceNumber = /^\d{1,10}([.,]\d{1,2})?$/.test(priceInput.trim()) ? Number(priceInput.trim().replace(',', '.')) : null;
+  const bsPreview = priceNumber != null ? toBs(priceNumber) : null;
 
   // Libera la URL temporal de la vista previa al cambiarla o desmontar
   useEffect(
@@ -222,10 +231,15 @@ export default function ProductFormModal({ show, product, categories, onHide }) 
                   </FormField>
                 </Col>
 
-                {/* Espacio reservado para la vista previa en Bs (fase 3) */}
+                {/* Vista previa en Bs con la tasa del día */}
                 <Col xs={12}>
                   <div className="form-text mt-0" data-slot="bs-preview">
-                    Equivalente en Bs: <span className="text-body-secondary">disponible con la tasa del día</span>
+                    Equivalente en Bs:{' '}
+                    {bsPreview != null ? (
+                      <strong>{formatBs(bsPreview)}</strong>
+                    ) : (
+                      <span className="text-body-secondary">{rate ? 'escribe un precio válido' : 'tasa no disponible'}</span>
+                    )}
                   </div>
                 </Col>
 

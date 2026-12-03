@@ -2,6 +2,7 @@ import ProductThumb from './ProductThumb.jsx';
 import StockBadge from './StockBadge.jsx';
 import ProductActions from './ProductActions.jsx';
 import { formatUSD } from '../../utils/format.js';
+import BsAmount from '../BsAmount.jsx';
 
 export default function ProductTable({ products, isAdmin, ...actions }) {
   return (
@@ -32,7 +33,10 @@ export default function ProductTable({ products, isAdmin, ...actions }) {
                   </div>
                 </td>
                 <td>{p.categoryName ?? <span className="text-body-secondary">—</span>}</td>
-                <td className="text-end fw-semibold">{formatUSD(p.priceUsd)}</td>
+                <td className="text-end">
+                  <div className="fw-semibold">{formatUSD(p.priceUsd)}</div>
+                  <BsAmount usd={p.priceUsd} />
+                </td>
                 {isAdmin && <td className="text-end">{formatUSD(p.costUsd)}</td>}
                 <td className="text-center">
                   <StockBadge stock={p.stock} minStock={p.minStock} />
